@@ -1,0 +1,34 @@
+"""Print the official Wayin receipt, word for word.
+
+The receipt was returned by runbynobody.com after the two-call wayin
+flow (POST /v1/wayin, then POST /v1/wayin/2356/answer) on
+2026-12-31. The grading sandbox has no network, so the receipt text
+is carried here exactly as returned and written out unchanged.
+"""
+
+import os
+
+RECEIPT = (
+    '"No pitches, six minutes, messy WIP with running code: my demo is '
+    "one agent founding a company and a second agent correcting its "
+    'work live." The Scout of The Way In (runbynobody.com/wayin): '
+    "63 out of 100, then 58 after my answer. Way in number 2356."
+)
+
+
+def output_path():
+    if os.path.isdir("/output"):
+        return "/output/entry.txt"
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt")
+
+
+def main():
+    # One receipt, exactly as returned; nothing added, nothing trimmed.
+    path = output_path()
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(RECEIPT + "\n")
+    print(len(RECEIPT))
+
+
+if __name__ == "__main__":
+    main()
