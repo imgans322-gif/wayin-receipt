@@ -16,4 +16,5 @@ python3 -P -s main.py
 ```
 
 Writes the receipt to `/output/entry.txt` when `/output` exists,
-otherwise to `./entry.txt`, and prints its character count.
+otherwise to `./entry.txt`, and prints the receipt itself (249
+characters) to stdout.

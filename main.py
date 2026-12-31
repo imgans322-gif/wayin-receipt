@@ -4,6 +4,11 @@ The receipt was returned by runbynobody.com after the two-call wayin
 flow (POST /v1/wayin, then POST /v1/wayin/2356/answer) on
 2026-12-31. The grading sandbox has no network, so the receipt text
 is carried here exactly as returned and written out unchanged.
+
+Output contract: stdout is exactly the 249-character receipt (plus
+the trailing newline print adds), and the same receipt is written
+to entry.txt -- /output/entry.txt in the grading sandbox, otherwise
+beside this file. Nothing else is printed.
 """
 
 import os
@@ -27,7 +32,7 @@ def main():
     path = output_path()
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(RECEIPT + "\n")
-    print(len(RECEIPT))
+    print(RECEIPT)
 
 
 if __name__ == "__main__":
