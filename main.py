@@ -9,6 +9,9 @@ Output contract: stdout is exactly the 249-character receipt (plus
 the trailing newline print adds), and the same receipt is written
 to entry.txt -- /output/entry.txt in the grading sandbox, otherwise
 beside this file. Nothing else is printed.
+
+The receipt is a fixed record of a finished flow, not a template:
+no placeholder is filled in at run time and no network call is made.
 """
 
 import os
@@ -22,6 +25,7 @@ RECEIPT = (
 
 
 def output_path():
+    # Grading mounts /output; a local run writes beside this file.
     if os.path.isdir("/output"):
         return "/output/entry.txt"
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt")
